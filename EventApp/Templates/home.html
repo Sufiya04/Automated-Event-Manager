@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <style>
+        body
+        {
+            background: #f6ece3;
+            margin: 0;
+        }
+        header
+        {
+            background-color: #91766e;
+            color: #f6ece3;
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        header h1
+        {
+            color: #f6ece3;
+            margin-left: 60px;
+        }
+        a
+        {
+            text-decoration: none;
+            color: #f6ece3;
+            margin-left: 40px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .navbutton a
+        {
+            color: #91766e;
+            font-size: 16px;
+            margin-left: 0px;
+        }
+        .navbutton
+        {
+            background-color: #f6ece3cb;
+            border: none;
+            border-radius: 5px;
+            padding: 10px;
+            margin-left: 40px;
+        }
+        h1, h2, h3
+        {
+            color: #91766e;
+        }
+        h1, h2
+        {
+            text-align: center;
+        }
+        .hero
+        {
+            padding: 60px 40px;
+            text-align: center;
+        }
+        .hero p
+        {
+            font-size: 18px;
+            max-width: 700px;
+            margin: auto;
+        }
+        .features
+        {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 40px;
+        }
+        .card, .box
+        {
+            background-color: #91766e29;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+        /* .card h3
+        {
+            margin-top: 0;
+        } */
+         .container
+         {
+            padding: 50px 60px;
+            max-width: 1000px;
+            margin: auto;
+            text-align: center;
+         }
+         .container p
+         {
+            font-size: 17px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+         }
+         .card1
+         {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .form-container
+        {
+            max-width: 600px;
+            margin: 50px auto;
+            background-color: #91766e29;
+            padding: 35px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        label
+        {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+        input, select
+        {
+            width: 100%;
+            background-color: #f6ece3;
+            padding: 10px;
+            margin-bottom: 18px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            outline: none;
+        }
+        input
+        {
+            width: 96%;
+        }
+        #form-but
+        {
+            width: 100%;
+            background-color: #91766e;
+            color: #f6ece3;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        .link
+        {
+            text-align: center;
+            margin-top: 15px;
+        }
+        .link a
+        {
+            color: #91766e;
+            margin-left: 0;
+        }
+        footer
+        {
+            background-color: #1f2933;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>EventEase</h1>
+        <nav>
+            <a href="home">Home</a>
+            <a href="about">About</a>
+            <a href="register">Register</a>
+            <a href="login">Login</a>
+            <button class="navbutton"><a href="signup">Get Started</a></button>
+        </nav>
+    </header>
+    {% block content %}
+    <section class="hero">
+        <h2>Automated Event Management Made Easy</h2>
+        <p>EventEase is a smart event management platform that simplifies event creation, online registration, QR-based check-in, and real-time analytics for colleges and communities.</p>
+    </section>
+    <section class="features">
+        <div class="card">
+            <h3>Easy Event Creation</h3>
+            <p>Create and publish events with complete details and automated announcements.</p>
+        </div>
+        <div class="card">
+            <h3>Online Registration</h3>
+            <p>Participants can register online and receive instant confirmation with QR code.</p>
+        </div>
+        <div class="card">
+            <h3>QR-Based check-in</h3>
+            <p>Fast and secure attendance tracking using QR code scanning.</p>
+        </div>
+        <div class="card">
+            <h3>Live Dashboard</h3>
+            <p>Monitor registrations, attendance, and engagement in real time.</p>
+        </div>
+        <div class="card">
+            <h3>Analytics & Reports</h3>
+            <p>Visual charts and reports help improve future event planning.</p>
+        </div>
+        <div class="card">
+            <h3>Feedback System</h3>
+            <p>Collect post-event feedback to measure participant satisfaction.</p>
+        </div>
+    </section>
+    {% endblock %}
+    <footer>
+        <p> &copy; 2026 EventEase | Automated Event Manager</p>
+    </footer>
+</body>
+</html>

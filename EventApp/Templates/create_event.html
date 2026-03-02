@@ -1,0 +1,34 @@
+{% extends 'organizer.html' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Event</title>
+</head>
+<body>
+    {% block content %}
+    <div class="container">
+        <h2>Create New Event</h2>
+        <form method="POST">
+            {% csrf_token %}
+            <label for="">Event Title</label>
+            <input type="text" name="title">
+            <label for="">Description</label>
+            <textarea name="description"></textarea>
+            <label for="">Date</label>
+            <input type="date" name="date">
+            <label for="">Time</label>
+            <input type="time" name="time">
+            <label for="">Venue</label>
+            <input type="text" name="venue">
+            <label for="">Capacity</label>
+            <input type="number" name="capacity">
+            <label for="">Category</label>
+            <input type="text" name="category">
+            <button type="submit" id="form-btn">Create Event</button>
+        </form>
+    </div>
+    {% endblock %}
+</body>
+</html>

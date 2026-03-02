@@ -1,0 +1,24 @@
+{% extends 'participant.html' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification</title>
+</head>
+<body>
+    {% block content %}
+    <div class="notify">
+        <h4>Notifications</h4>
+        <div>
+            {% for note in notifications %}
+            <p>{{ note.message }}</p>
+            <a href="{% url 'register_event' note.event.id  %}"><button>Register</button></a>
+        </div>
+        {% empty %}
+        <p>No new Notifications</p>
+        {% endfor %}
+    </div>
+    {% endblock %}
+</body>
+</html>

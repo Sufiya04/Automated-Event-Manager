@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Participant</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <style>
+        body
+        {
+            background-color: #f6ece3;
+            margin: 0;
+        }
+        .wrap
+        {
+            display: flex;
+        }
+        .sidebar
+        {
+            width: 240px;
+            background-color: #91766e;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .sidebar h2
+        {
+            margin-bottom: 30px;
+            color: #f6ece3;
+            font-size: 20px;
+        }
+        .sidebar a
+        {
+            display: block;
+            padding: 12px;
+            margin-bottom: 10px;
+            text-decoration: none;
+            color: #f6ece3;
+            border-radius: 6px;
+        }
+        .sidebar a:hover
+        {
+            background-color: #f6ece3;
+            color: #91766e;
+        }
+        .main
+        {
+            flex: 1;
+            padding: 25px;
+        }
+        .top
+        {
+            background-color: #e8dfd7;
+            padding: 15px 25px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            color: #91766e;
+        }
+        .top h3
+        {
+            margin: 0;
+        }
+        .profile
+        {
+            display: flex;
+            gap: 10px;
+        }
+        .cards
+        {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .card 
+        {
+            background-color: #91766e29;
+            padding: 20px;
+            border-radius: 12px;
+        }
+        .card h4
+        {
+            color: #91766e;
+        }
+        .card p
+        {
+            font-size: 24px;
+            color: #91766e;
+            font-weight: bold;
+        }
+        .events, .notify
+        {
+            background: #91766e29;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+        .event
+        {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #525254;
+        }
+        .event:last-child
+        {
+            border-bottom: none;
+        }
+        .event button, .notify button, .events button
+        {
+            background-color: #91766e;
+            color: #e8dfd7;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="sidebar">
+            <h2>EventEase</h2>
+            <a href="participant">Dashboard</a>
+            <a href="">All Events</a>
+            <a href="my_registrations">My Registrations</a>
+            <a href="notifications">Notification</a>
+            <a href="logout">Logout</a>
+        </div>
+        <div class="main">
+            {% block content %}
+            <div class="top">
+                <h3>Dashboard</h3>
+                <div class="profile">
+                    <span>Participant</span>
+                    <i class="bi bi-person-fill"></i>
+                </div>
+            </div>
+            <div class="cards">
+                <div class="card">
+                    <h4>Upcoming Events</h4>
+                    <p>3</p>
+                </div>
+                <div class="card">
+                    <h4>Registered Events</h4>
+                    <p>3</p>
+                </div>
+                <div class="card">
+                    <h4>Attended</h4>
+                    <p>2</p>
+                </div>
+            </div>
+            <div class="events">
+                <h4>Available Events</h4>
+                {% for item in events %}
+                <div class="event">
+                        {% if item.is_new %}
+                        <span>NEW</span>
+                        {% endif %}
+                        <h3>{{ item.event.title }}</h3>
+                        <p>Date: {{ item.event.date }}</p>
+                        <p>Venue: {{ item.event.venue }}</p>
+                        <p>
+                            Seats: {{ item.event.registration_set.count }} / {{ item.event.capacity }}
+                        </p>
+                        <a href="{% url 'register_event' item.event.id %}"><button>Register</button></a>
+                </div>
+                {% empty %}
+                <p>No events available.</p>
+                {% endfor %}
+            </div>
+            {% endblock %}
+        </div>
+    </div>
+</body>
+</html>

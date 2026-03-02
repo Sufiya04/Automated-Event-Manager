@@ -1,0 +1,19 @@
+{% extends 'volunteer.html' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    {% block content %}
+    <div class="events">
+        <h2>{{ message }}</h2>
+        <p><strong>Name:</strong>{{ registration.participant.username }}</p>
+        <p><strong>Event:</strong>{{ registration.event.title }}</p>
+        <a href="scan_qr">Scan Next</a>
+    </div>
+    {% endblock %}
+</body>
+</html>

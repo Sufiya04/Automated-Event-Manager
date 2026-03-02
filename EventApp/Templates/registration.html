@@ -1,0 +1,37 @@
+{% extends 'participant.html' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration</title>
+</head>
+<body>
+    {% block content %}
+    <div class="events">
+        <h2>Event Registration</h2>
+        <h3>{{ event.title }}</h3>
+        <p><strong>Description:</strong>{{ event.description }}</p>
+        <p><strong>Date:</strong>{{ event.date }}</p>
+        <p><strong>Time:</strong>{{ event.time }}</p>
+        <p><strong>Venue:</strong>{{ event.venue }}</p>
+        <p><strong>Category:</strong>{{ event.category }}</p>
+        <p><strong>Seats:</strong>{{ event.registration_set.count }} / {{ event.capacity }}</p>
+        <hr>
+        {% if registered %}
+            <p>You have already registered for this event.</p>
+            <a href="my_registration">
+                <button>View My Registrations</button>
+            </a>
+            {% elif is_full %}
+                <p>This event is full</p>
+            {% else %}
+            <form method="post">
+                {% csrf_token %}
+                <button type="submit">Confirm Registration</button>
+            </form>
+        {% endif %}
+    </div>
+    {% endblock %}
+</body>
+</html>

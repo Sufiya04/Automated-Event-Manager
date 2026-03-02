@@ -1,0 +1,38 @@
+{% extends 'home.html' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+</head>
+<body>
+    {% block content %}
+    <div class="form-container">
+        <h2>Create Account</h2>
+        <form method="POST">
+            {% csrf_token %}
+            <label for="">Username</label>
+            <input type="text" name="username" placeholder="Enter your username">
+            <label for="">Email</label>
+            <input type="email" name="email" placeholder="Enter your email">
+            <label for="">Password</label>
+            <input type="password" name="password" placeholder="Enter your password">
+            <label for="">Confirm Password</label>
+            <input type="password" name="confirm_password" placeholder="Re-enter your password">
+            <label for="">Role</label>
+            <select name="role" required>
+                <option value="">--Select Role--</option>
+                <option value="participant">Participant</option>
+                <option value="volunteer">Volunteer</option>
+                <option value="organizer">Organizer</option>
+            </select>
+            <button id="form-but" type="submit">Signup</button>
+        </form>
+        <div class="link">
+            <p>Already have an account <a href="login">Login</a></p>
+        </div>
+    </div>
+    {% endblock %}
+</body>
+</html>

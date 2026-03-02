@@ -1,0 +1,37 @@
+{% extends 'home.html' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About</title>
+</head>
+<body>
+    {% block content %}
+    <div class="container">
+        <h2>About EventEase</h2>
+        <p>EventEase is an automated event management system designed to simplify the planning, organization, and execution of events in educational institutions, clubs, and community organizations.</p>
+        <p>Traditional event management often relies on manual processes such as spreadsheets, paper registrations, and scattered communications. EventEase replaces these methods with a centralized, digital platform that automates registrations, attendance tracking, and feedback collection.</p>
+        <h2>My EventEase</h2>
+        <div class="card1">
+            <div class="box">
+                <h3>Automation</h3>
+                <p>Reduces manual workload by automating event announcements, registrations, and confirmations.</p>
+            </div>
+            <div class="box">
+                <h3>QR-Based Check-in</h3>
+                <p>Enables fast, secure, and error-free attendance tracking using QR codes.</p>
+            </div>
+            <div class="box">
+                <h3>Real-Time Analytics</h3>
+                <p>Provides organizers with live dashboards and reports for better decision-making.</p>
+            </div>
+            <div class="box">
+                <h3>User-Friendly Design</h3>
+                <p>Clean and responsive desktop interface for easy navigation and better user experience.</p>
+            </div>
+        </div>
+    </div>
+    {% endblock %}
+</body>
+</html>

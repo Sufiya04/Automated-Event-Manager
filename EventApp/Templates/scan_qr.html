@@ -1,0 +1,57 @@
+{% extends 'volunteer.html' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    {% block content %}
+    <div class="scan">
+        {% if messages %}
+            {% for message in messages %}
+            <p>{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+        <h2>Volunteer - Scan QR Code</h2>
+        <button type="button" id="start-btn">Start Scan</button>
+        <div id="reader" style="width:300px; margin-bottom:20px;"></div>
+        <form method="POST" id="qr-form">
+            {% csrf_token %}
+            <input type="hidden" name="qr_data" id="qr_data">
+        </form>
+        <script src="{% static 'js/html5-qrcode.min.js' %}"></script>
+        <script>
+        document.getElementById("start-btn").addEventListener("click", function () {
+            Html5Qrcode.getCameras().then(devices => {
+                if (!devices || devices.length === 0) {
+                    alert("No camera detected!");
+                    return;
+                }
+                let cameraId = devices[0].id;
+                const qr = new Html5Qrcode("reader");
+                qr.start(
+                    cameraId,
+                    {
+                        fps: 10,
+                        qrbox: { width: 250, height: 250 }
+                    },
+                    (decodedText) => {
+                        document.getElementById("qr_data").value = decodedText;
+                        document.getElementById("qr-form").submit();
+                        qr.stop();
+                    }
+                ).catch(err => {
+                    alert("Camera Start Error: " + err);
+                });
+            }).catch(err => {
+                alert("Camera Error: " + err);
+            });
+        });
+        </script>
+    </div>
+    {% endblock %}
+</body>
+</html>

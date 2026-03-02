@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteer</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <style>
+        body
+        {
+            margin: 0;
+            background-color: #f6ece3;
+        }.wrap
+        {
+            display: flex;
+        }
+        .sidebar
+        {
+            width: 240px;
+            background-color: #91766e;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .sidebar h2
+        {
+            margin-bottom: 30px;
+            color: #f6ece3;
+            font-size: 20px;
+        }
+        .sidebar a
+        {
+            display: block;
+            padding: 12px;
+            margin-bottom: 10px;
+            text-decoration: none;
+            color: #f6ece3;
+            border-radius: 6px;
+        }
+        .sidebar a:hover
+        {
+            background-color: #f6ece3;
+            color: #91766e;
+        }
+        .main
+        {
+            flex: 1;
+            padding: 25px;
+        }
+        .top
+        {
+            background-color: #e8dfd7;
+            padding: 15px 25px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            color: #91766e;
+        }
+        .top h3
+        {
+            margin: 0;
+        }
+        .profile
+        {
+            display: flex;
+            gap: 10px;
+        }
+        .cards
+        {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .card 
+        {
+            background-color: #91766e29;
+            padding: 20px;
+            border-radius: 12px;
+        }
+        .card h4
+        {
+            color: #91766e;
+        }
+        .card p
+        {
+            font-size: 24px;
+            color: #91766e;
+            font-weight: bold;
+        }
+        .events
+        {
+            background: #91766e29;
+            padding: 20px;
+            border-radius: 15px;
+        }
+        .event
+        {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #525254;
+        }
+        .event:last-child
+        {
+            border-bottom: none;
+        }
+        .event button, .scan button
+        {
+            background-color: #91766e;
+            color: #e8dfd7;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+        }
+        .scan
+        {
+            margin-top: 25px;
+            background-color: #91766e29;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        #reader
+        {
+            position: relative;
+            z-index: 1;
+        }
+        #start-btn
+        {
+            position: relative;
+            z-index: 10;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+        table
+        {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td
+        {
+            border: 1px solid #ccc;
+            padding: 8px;
+        }
+        th
+        {
+            background-color: #cab0a9db;
+        }
+        .present
+        {
+            color: green;
+            font-weight: bold;
+        }
+        .absent
+        {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="sidebar">
+            <h2>EventEase</h2>
+            <a href="volunteer">Dashboard</a>
+            <a href="">Assigned Events</a>
+            <a href="scan_qr">Scan QR</a>
+            <a href="attendance">Attendance List</a>
+            <a href="logout">Logout</a>
+        </div>
+        <div class="main">
+            {% block content %}
+            <div class="top">
+                <h3>Dashboard</h3>
+                <div class="profile">
+                    <span>Volunteer</span>
+                    <i class="bi bi-person-fill"></i>
+                </div>
+            </div>
+            <div class="cards">
+                <div class="card">
+                    <h4>Assigned Events</h4>
+                    <p>2</p>
+                </div>
+                <div class="card">
+                    <h4>Total Chack-ins</h4>
+                    <p>85</p>
+                </div>
+                <div class="card">
+                    <h4>Today's Attendance</h4>
+                    <p>40</p>
+                </div>
+            </div>
+            <div class="events">
+                <h4>My Assigned Events</h4>
+                <div class="event">
+                    <span>AI & Future Tech Seminar</span>
+                    <button>View</button>
+                </div>
+                <div class="event">
+                    <span>Web Development Workshop</span>
+                    <button>View</button>
+                </div>
+            </div>
+            <div class="scan">
+                <h4>QR Code Check-in</h4>
+                <p>Scan participant QR codes to mark attendance.</p>
+                <button>Start Scanning</button>
+            </div>
+            {% endblock %}
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{% extends 'home.html' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+</head>
+<body>
+    {% block content %}
+    <div class="form-container">
+        <h2>Event Registration</h2>
+        <form method="post">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="Enter your name" required>
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="Enter your email" required>
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="Enter your phone number" required>
+            <label for="organization">Organization / Institution</label>
+            <input type="text" id="organization" placeholder="Enter your organization name or Institution name">
+            <label for="event">Select Event</label>
+            <select id="event" required>
+                <option value="">--Select Event--</option>
+                <option value="">Tech Workshop</option>
+                <option value="">Cultural Fest</option>
+                <option value="">Seminar on AI</option>
+                <option value="">Sports Meet</option>
+            </select>
+            <button type="submit" id="form-but">Register</button>
+        </form>
+    </div>
+    {% endblock %}
+</body>
+</html>

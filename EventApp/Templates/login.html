@@ -1,0 +1,27 @@
+{% extends 'home.html' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+</head>
+<body>
+    {% block content %}
+    <div class="form-container">
+        <h2>Login</h2>
+        <form method="post">
+            {% csrf_token %}
+            <label for="">Username</label>
+            <input type="text" name="username" placeholder="Enter your username" required>
+            <label for="">Password</label>
+            <input type="password" name="password" placeholder="Enter your password" required>
+            <button type="submit" id="form-but">Login</button>
+        </form>
+        <div class="link">
+            <p>Don't have an account? <a href="signup">Sign Up</a></p>
+        </div>
+    </div>
+    {% endblock %}
+</body>
+</html>

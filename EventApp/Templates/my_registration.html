@@ -1,0 +1,26 @@
+{% extends 'participant.html' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Regitrations</title>
+</head>
+<body>
+    {% block content %}
+    <div class="events">
+        <h2>My Registrations</h2>
+        {% for reg in registrations %}
+        <div>
+            <h3>{{ reg.event.title }}</h3>
+            <p>Date: {{ reg.event.date }}</p>
+            <p>Venue: {{ reg.event.venue }}</p>
+            <img src="{{ reg.qr_code.url }}" width="200">
+        </div>
+        {% empty %}
+        <p>You have not registered for any events</p>
+        {% endfor %}
+    </div>
+    {% endblock %}
+</body>
+</html>
